@@ -5,6 +5,9 @@ on:
     branches: [main, 'arena/**']
   workflow_dispatch: # lets you trigger it manually from the Actions tab
 
+permissions:
+  contents: write # publish the APK to a GitHub Release
+
 jobs:
   build:
     name: Build release APK
@@ -84,3 +87,16 @@ jobs:
           path: android/app/build/outputs/apk/release/*.apk
           retention-days: 90
           if-no-files-found: error
+
+      # GitHub artifacts always download as a .zip — the release asset below
+      # is the direct, no-zip .apk download.
+      - name: Publish APK to GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view apk-latest --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
+            gh release create apk-latest --repo "$GITHUB_REPOSITORY" \
+              --title "InnerForge Missions APK" \
+              --notes "Latest CI-built release APK (signed, installable). Tap the .apk asset to download directly."
+          gh release upload apk-latest --repo "$GITHUB_REPOSITORY" \
+            android/app/build/outputs/apk/release/*.apk --clobber
