@@ -103,7 +103,7 @@ export function migrateLegacy(input: unknown): TrackerState | null {
   return {
     version: 3,
     config: {
-      title: asString(cfg?.title, 'PriyanshHG {n}') || 'PriyanshHG {n}',
+      title: asString(cfg?.title, 'PriyanshHG') || 'PriyanshHG',
       subtitle: asString(cfg?.sub, 'InnerForge Missions'),
       startDate: start,
       endDate: end,

@@ -124,7 +124,7 @@ export function SettingsView() {
             <div className="form">
               <div className="field wide">
                 <label htmlFor="s-title">Title</label>
-                <input id="s-title" value={form.title} placeholder="FINAL {n}" onChange={(event) => setForm({ ...form, title: event.target.value })} />
+                <input id="s-title" value={form.title} placeholder="PriyanshHG" onChange={(event) => setForm({ ...form, title: event.target.value })} />
               </div>
               <div className="field wide">
                 <label htmlFor="s-sub">Subtitle</label>
