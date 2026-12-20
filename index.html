@@ -14,19 +14,30 @@
     <title>InnerForge Missions</title>
     <script type="text/javascript">
       (function () {
+        var root = null;
         try {
-          document.documentElement.dataset.theme = 'dark';
           var raw = localStorage.getItem('innerforge-missions/v3') || localStorage.getItem('mission-tracker/v3');
-          var parsed = raw ? JSON.parse(raw) : null;
-          var cfg = (parsed && parsed.state && parsed.state.config) || {};
-          if (cfg.reduceMotion) document.documentElement.dataset.reduceMotion = 'true';
+          root = raw ? JSON.parse(raw) : null;
+        } catch (e) {
+          root = null;
+        }
+        try {
+          var cfg = (root && root.state && root.state.config) || {};
+          var accent = /^#[0-9a-f]{6}$/i.test(cfg.accent || '') ? cfg.accent : '#e02020';
+          document.documentElement.style.setProperty('--accent', accent);
+          document.documentElement.style.setProperty('--accent-2', 'color-mix(in srgb, ' + accent + ' 52%, white)');
+          var theme = cfg.theme === 'light' || cfg.theme === 'dark' ? cfg.theme
+            : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          document.documentElement.dataset.theme = theme;
+          document.documentElement.dataset.reduceMotion = cfg.reduceMotion ? 'true' : 'false';
         } catch (e) {
           document.documentElement.dataset.theme = 'dark';
+          document.documentElement.dataset.reduceMotion = 'false';
         }
       })();
     </script>
-    <script type="module" crossorigin src="./assets/index-B5BMRhWt.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-wZipOI0L.css">
+    <script type="module" crossorigin src="./assets/index-BjBSJGhP.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C3Nor0Gs.css">
   <link rel="manifest" href="./manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="./registerSW.js"></script></head>
   <body>
     <div id="root"></div>
