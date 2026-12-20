@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">InnerForge Missions</string>
+    <string name="title_activity_main">InnerForge Missions</string>
+    <string name="package_name">com.innerforge.missions</string>
+    <string name="custom_url_scheme">com.innerforge.missions</string>
+</resources>

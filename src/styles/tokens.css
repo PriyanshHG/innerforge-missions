@@ -1,0 +1,58 @@
+:root {
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+    "Segoe UI Variable Display", "Segoe UI", Inter, Roboto, system-ui, sans-serif;
+
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 20px;
+  --s6: 28px;
+  --s7: 40px;
+
+  --r-xs: 9px;
+  --r-sm: 12px;
+  --r-md: 16px;
+  --r-lg: 22px;
+  --r-xl: 28px;
+
+  --ease: cubic-bezier(0.32, 0.72, 0, 1);
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --fast: 160ms;
+  --normal: 280ms;
+  --slow: 520ms;
+
+  /* InnerForge — exactly two colours: red + black.
+     Greys are neutral (readability), red is the only chromatic hue. */
+  --accent: #e02020;
+  --accent-2: #ff5a52;
+  --success: #e5e5ea;
+  --warning: #e02020;
+  --danger: #e02020;
+  --pink: #e02020;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #000000;
+  --bg-elevated: #0a0a0a;
+  --surface: #121212;
+  --surface-2: #1a1a1a;
+  --surface-3: #242424;
+  --inset: #0a0a0a;
+  --fill: #ffffff0a;
+  --fill-hover: #ffffff12;
+  --fill-strong: #ffffff1c;
+  --separator: #ffffff0e;
+  --separator-strong: #ffffff22;
+  --label: #f5f5f7;
+  --label-2: #b0b0bc;
+  --label-3: #8b8b99;
+  --material: #000000c4;
+  --shadow: 0 1px 0 #ffffff08 inset, 0 24px 60px -28px #000000cc, 0 4px 14px -6px #00000080;
+  --card-sheen: #ffffff08;
+  --ambient: 0.9;
+  --on-tint: #09090d;
+  --tip-bg: #242424;
+  --tip-text: #ffffff;
+}

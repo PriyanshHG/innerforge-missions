@@ -1,0 +1,65 @@
+name: Build APK
+
+on:
+  push:
+    branches: [main, 'arena/**']
+  workflow_dispatch: # lets you trigger it manually from the Actions tab
+
+jobs:
+  build:
+    name: Build release APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Unit tests
+        run: npm test
+
+      - name: Build web app (typecheck + dist/)
+        run: npm run build
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Free disk space
+        # Runners ship with ~14 GB free; drop preinstalled SDKs we don't use
+        # so the Gradle/Kotlin scratch space never runs short.
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android/sdk/ndk/2[0-6].* 2>/dev/null || true
+          sudo rm -rf /opt/ghc /usr/local/share/boost 2>/dev/null || true
+          df -h /
+
+      - name: Capacitor sync (copy dist/ into android/)
+        run: npx cap sync android
+
+      - name: Build release APK
+        env:
+          # Give Gradle room: the default JVM heap on the runner is tight.
+          GRADLE_OPTS: '-Dorg.gradle.jvmargs=-Xmx4096m -XX:MaxMetaspaceSize=1024m -XX:ReservedCodeCacheSize=512m'
+        run: cd android && ./gradlew assembleRelease
+
+      - name: Show output
+        run: ls -lh android/app/build/outputs/apk/release/
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: innerforge-missions-apk
+          path: android/app/build/outputs/apk/release/*.apk
+          retention-days: 90
+          if-no-files-found: error
