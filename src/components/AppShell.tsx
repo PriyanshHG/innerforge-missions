@@ -108,7 +108,7 @@ export function AppShell() {
       <header className="topbar">
         <div className="topbar-inner">
           <button className="brand" onClick={() => setView('today')} aria-label="Go to Today">
-            <span className="brand-mark"><Icon name="anvil" /></span>
+            <span className="brand-mark"><img src="/icon-192.png" alt="" /></span>
             <span className="brand-text">
               <span className="brand-name">InnerForge Missions</span>
               <span className="brand-sub">{config.subtitle || displayTitle(config)}</span>

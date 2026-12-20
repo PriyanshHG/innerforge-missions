@@ -41,6 +41,19 @@ let output = html
 
 if (favicon) output = output.replace('</title>', `</title>\n    ${favicon}`);
 
+// Inline the header brand mark so the standalone file works from disk too.
+// Vite keeps the public path as a JS string (`src:"/icon-192.png"`), so match
+// both the attribute and the JS-object form.
+try {
+  const mark = readFileSync(join(root, 'public', 'icon-192.png'));
+  const dataUri = `data:image/png;base64,${mark.toString('base64')}`;
+  output = output
+    .replace(/src="\/icon-192\.png"/g, () => `src="${dataUri}"`)
+    .replace(/src:"\/icon-192\.png"/g, () => `src:"${dataUri}"`);
+} catch {
+  // The brand mark is optional.
+}
+
 const outDir = join(root, 'release');
 mkdirSync(outDir, { recursive: true });
 const outFile = join(outDir, 'innerforge-missions.html');
