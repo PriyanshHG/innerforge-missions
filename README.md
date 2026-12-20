@@ -2,7 +2,7 @@
 
 An offline-first mission tracker with real analytics, a command palette, undo/redo, and file-based sync — wrapped as a PWA and an Android APK.
 
-**Red on black. Exactly two colours.** `#E02020` is the only chromatic hue in the app; everything else is pure black, near-black greys, and white/grey text.
+**Red on black by default — theme and accent are yours to pick.** The default is `#E02020` on pure black; Settings → Appearance adds System/Light/Dark themes, accent swatches, and a free custom colour picker that recolours the whole app (including the animated gradient text).
 
 ## Stack
 
@@ -13,9 +13,9 @@ Vite · React 19 · TypeScript · Zustand · Zod · vite-plugin-pwa · Vitest ·
 - **Today** — the day's ticks, streaks and countdown
 - **Missions** — grid/list of missions with filters, search and an editor sheet
 - **Insights** — charts: bars, ring, calendar heat map, streaks
-- **Settings** — mission window, appearance (reduce motion), backup/export, file sync, reset
+- **Settings** — mission window, appearance (theme, accent, reduce motion), backup/export, file sync, reset
 
-Extras: `⌘K` / `Ctrl K` command palette, `⌘Z` / `⇧⌘Z` undo-redo, `N` new mission, `1–4` view switch, single-file build for running straight from disk.
+Extras: `⌘K` / `Ctrl K` command palette, `⌘Z` / `⇧⌘Z` undo-redo, `N` new mission, `T` toggle appearance, `1–4` view switch, single-file build for running straight from disk.
 
 ## Commands
 
@@ -46,7 +46,7 @@ cd android && ./gradlew assembleRelease
 Borrowed from [innerforge-money](https://github.com/PriyanshHG/innerforge-money):
 
 - **Name & icon** — InnerForge, an anvil/forge mark, not a wallet
-- **Colour** — one strong seed per theme (InnerForge red `#E02020`), everything else neutral greys
+- **Colour** — one strong seed per theme (InnerForge red `#E02020` by default, any custom accent in Settings), everything else neutral greys
 - **Type** — heavy weights (700–900), tight letter-spacing (−0.3 to −1.2)
 - **Surfaces** — flat cards, 1px hairline borders, 14–18 px radii, no drop shadows
 - **Canvas** — pure black with a red ambient glow and a gradient hero card

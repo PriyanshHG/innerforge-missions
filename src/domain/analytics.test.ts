@@ -11,7 +11,7 @@ const task = (id: string, done: boolean[]): Task => ({
 
 const state = (tasks: Task[]): TrackerState => ({
   version: 3,
-  config: { title: 'T', subtitle: 'S', startDate: '2026-12-16', endDate: '2026-12-31', reduceMotion: false },
+  config: { title: 'T', subtitle: 'S', startDate: '2026-12-16', endDate: '2026-12-31', theme: 'system' as const, accent: '#e02020', reduceMotion: false },
   tasks, legacyLog: {}, updatedAt: '2026-12-19T00:00:00.000Z',
 });
 

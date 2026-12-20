@@ -1,24 +1,36 @@
 import { expect, test } from '@playwright/test';
 
-test('appearance is forced dark red-black and reduce motion persists', async ({ page }) => {
+test('appearance picks theme, accent and custom color; motion persists', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-
   await page.locator('.sidebar .nav-item').nth(3).click();
   await expect(page.locator('#s-title')).toBeVisible();
 
-  // The theme and accent pickers are gone — only Reduce motion remains.
-  await expect(page.getByRole('button', { name: 'Light', exact: true })).toHaveCount(0);
-  await expect(page.getByRole('button', { name: 'Green accent' })).toHaveCount(0);
+  const root = page.locator('html');
+
+  // Theme picker: System / Light / Dark.
+  await page.getByRole('button', { name: 'Light', exact: true }).click();
+  await expect(root).toHaveAttribute('data-theme', 'light');
+
+  // Accent swatches drive the --accent CSS variable.
+  await page.getByRole('button', { name: 'Green accent' }).click();
   const accent = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--accent').trim());
-  expect(accent.toLowerCase()).toBe('#e02020');
+  expect(accent.toLowerCase()).toBe('#2fbf5b');
+
+  // Custom color picker accepts any value.
+  await page.getByLabel('Custom accent color').fill('#123456');
+  const custom = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--accent').trim());
+  expect(custom.toLowerCase()).toBe('#123456');
 
   await page.getByRole('checkbox', { name: 'Reduce motion' }).check();
-  await expect(page.locator('html')).toHaveAttribute('data-reduce-motion', 'true');
+  await expect(root).toHaveAttribute('data-reduce-motion', 'true');
 
+  // Everything persists across a reload.
   await page.reload();
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-  await expect(page.locator('html')).toHaveAttribute('data-reduce-motion', 'true');
+  await page.locator('.sidebar .nav-item').nth(3).click();
+  await expect(root).toHaveAttribute('data-theme', 'light');
+  await expect(root).toHaveAttribute('data-reduce-motion', 'true');
+  const persisted = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--accent').trim());
+  expect(persisted.toLowerCase()).toBe('#123456');
 });
 
 test('missions can be searched, filtered, switched to list view, and created', async ({ page }) => {

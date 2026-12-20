@@ -4,7 +4,7 @@ import type { TrackerState } from '../domain/types';
 
 const state: TrackerState = {
   version: 3,
-  config: { title: 'FINAL {n}', subtitle: 'S', startDate: '2026-12-16', endDate: '2026-12-31', reduceMotion: false },
+  config: { title: 'FINAL {n}', subtitle: 'S', startDate: '2026-12-16', endDate: '2026-12-31', theme: 'system' as const, accent: '#e02020', reduceMotion: false },
   tasks: [{
     id: 'a', icon: '🎯', title: 'Say "hi", again', description: '', color: '#7c5cff', accent: '#7c5cff', background: '#7c5cff',
     priority: 'core', animation: 'none', tags: [], notes: '', dailyTarget: 0, order: 0, archived: false,

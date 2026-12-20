@@ -59,6 +59,8 @@ export function migrateLegacy(input: unknown): TrackerState | null {
   const start = safeDate(cfg?.start, '2026-12-16');
   const endRaw = safeDate(cfg?.end, '2026-12-31');
   const end = endRaw >= start ? endRaw : start;
+  const rawTheme = asString(inner.theme);
+  const theme = rawTheme === 'light' || rawTheme === 'dark' ? rawTheme : 'system';
 
   const stored = asRecord(inner.t);
   const legacyLog: Record<string, number> = {};
@@ -107,6 +109,8 @@ export function migrateLegacy(input: unknown): TrackerState | null {
       subtitle: asString(cfg?.sub, 'InnerForge Missions'),
       startDate: start,
       endDate: end,
+      theme,
+      accent: '#e02020',
       reduceMotion: false,
     },
     tasks,

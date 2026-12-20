@@ -4,6 +4,7 @@ import { activeTasks, taskDone, today } from '../domain/analytics';
 import type { View } from '../domain/types';
 import { backupJson, csvText, downloadText, markdownText } from '../lib/exporters';
 import { daysLeft, displayTitle, elapsedFraction, periodLength } from '../lib/period';
+import { useEffectiveTheme } from '../hooks/useEffectiveTheme';
 import { useTracker } from '../store/useTracker';
 import { CommandPalette } from './CommandPalette';
 import { Icon, type IconName } from './Icon';
@@ -38,12 +39,14 @@ export function AppShell() {
   const setPalette = useTracker((s) => s.setPalette);
   const paletteOpen = useTracker((s) => s.paletteOpen);
   const editorId = useTracker((s) => s.editorId);
+  const setConfig = useTracker((s) => s.setConfig);
   const importPayload = useTracker((s) => s.importPayload);
   const notify = useTracker((s) => s.notify);
   const undo = useTracker((s) => s.undo);
   const redo = useTracker((s) => s.redo);
   const canUndo = useTracker((s) => s.past.length > 0);
   const canRedo = useTracker((s) => s.future.length > 0);
+  const effective = useEffectiveTheme();
   const isMac = useIsMac();
   const [overflow, setOverflow] = useState(false);
   const overflowRef = useRef<HTMLDivElement>(null);
@@ -123,6 +126,14 @@ export function AppShell() {
               <Icon name="search" />
               <span>Jump to…</span>
               <kbd>{mod} K</kbd>
+            </button>
+            <button
+              className="icon-btn"
+              aria-label={effective === 'dark' ? 'Switch to light appearance' : 'Switch to dark appearance'}
+              title={effective === 'dark' ? 'Light appearance (T)' : 'Dark appearance (T)'}
+              onClick={() => setConfig({ theme: effective === 'dark' ? 'light' : 'dark' })}
+            >
+              <Icon name={effective === 'dark' ? 'sun' : 'moon'} />
             </button>
             <div className="overflow-wrap" ref={overflowRef}>
               <button

@@ -1,3 +1,4 @@
+export type Theme = 'system' | 'light' | 'dark';
 export type Priority = 'core' | 'also';
 export type TickKind = 'count' | 'pages' | 'step';
 export type Animation = 'confetti' | 'glow' | 'none';
@@ -41,6 +42,8 @@ export interface Config {
   subtitle: string;
   startDate: string;
   endDate: string;
+  theme: Theme;
+  accent: string;
   reduceMotion: boolean;
 }
 

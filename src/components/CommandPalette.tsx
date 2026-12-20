@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { activeTasks, taskDone, today } from '../domain/analytics';
 import { backupJson, csvText, downloadText, markdownText } from '../lib/exporters';
+import { useEffectiveTheme } from '../hooks/useEffectiveTheme';
 import { useTracker } from '../store/useTracker';
 import { Icon, type IconName } from './Icon';
 
@@ -16,6 +17,7 @@ interface Command {
 export function CommandPalette() {
   const setPalette = useTracker((s) => s.setPalette);
   const state = useTracker((s) => s.state);
+  const effective = useEffectiveTheme();
   const [query, setQuery] = useState('');
   const [active, setActive] = useState(0);
   const input = useRef<HTMLInputElement>(null);
@@ -42,6 +44,8 @@ export function CommandPalette() {
       { group: 'Navigate', label: 'Go to Missions', hint: '2', icon: 'missions', run: () => s.setView('missions') },
       { group: 'Navigate', label: 'Go to Insights', hint: '3', icon: 'chart', run: () => s.setView('insights') },
       { group: 'Navigate', label: 'Go to Settings', hint: '4', icon: 'settings', run: () => s.setView('settings') },
+      { group: 'Navigate', label: 'Go to Appearance', icon: 'sun', run: () => s.setView('settings') },
+      { group: 'Actions', label: effective === 'dark' ? 'Switch to Light appearance' : 'Switch to Dark appearance', icon: 'sun', run: () => s.setConfig({ theme: effective === 'dark' ? 'light' : 'dark' }) },
       { group: 'Actions', label: 'New mission', hint: 'N', icon: 'plus', run: () => s.openEditor() },
       { group: 'Actions', label: 'Search missions', hint: '/', icon: 'search', run: () => { s.setView('missions'); window.setTimeout(() => document.getElementById('mission-search')?.focus(), 60); } },
       { group: 'Actions', label: 'Undo last change', hint: '⌘Z', icon: 'undo', run: () => s.undo() },
@@ -53,7 +57,7 @@ export function CommandPalette() {
       { group: 'Data', label: 'Print report', hint: '⌘P', icon: 'print', run: () => window.print() },
       ...missions,
     ];
-  }, [state]);
+  }, [state, effective]);
 
   const results = commands.filter((command) => command.label.toLowerCase().includes(query.trim().toLowerCase()));
   const execute = (command: Command) => { command.run(); setPalette(false); };

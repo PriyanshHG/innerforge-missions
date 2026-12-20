@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
+import type { CSSProperties } from 'react';
 import { today } from '../domain/analytics';
+import type { Theme } from '../domain/types';
 import { backupJson, csvText, downloadText, markdownText } from '../lib/exporters';
 import {
   createSyncFile,
@@ -13,6 +15,23 @@ import {
 import { getSyncHandle, setSyncHandle } from '../lib/syncState';
 import { useTracker } from '../store/useTracker';
 import { Icon } from './Icon';
+
+const THEMES: { value: Theme; label: string }[] = [
+  { value: 'system', label: 'System' },
+  { value: 'light', label: 'Light' },
+  { value: 'dark', label: 'Dark' },
+];
+
+const ACCENTS = [
+  { name: 'InnerForge', value: '#e02020' },
+  { name: 'Violet', value: '#7c5cff' },
+  { name: 'Blue', value: '#0a84ff' },
+  { name: 'Teal', value: '#0fb5ba' },
+  { name: 'Green', value: '#2fbf5b' },
+  { name: 'Amber', value: '#f59e0b' },
+  { name: 'Rose', value: '#ff375f' },
+  { name: 'Orchid', value: '#d65cf0' },
+];
 
 export function SettingsView() {
   const state = useTracker((s) => s.state);
@@ -148,7 +167,51 @@ export function SettingsView() {
             <div className="panel-head">
               <div className="panel-title">
                 <span className="panel-title-icon"><Icon name="sun" /></span>
-                <div><h2>Appearance</h2><p>Forced dark — red on black, always</p></div>
+                <div><h2>Appearance</h2><p>Follows your system by default</p></div>
+              </div>
+            </div>
+            <div className="theme-options" role="group" aria-label="Appearance">
+              {THEMES.map((option) => (
+                <button
+                  key={option.value}
+                  className={`theme-option${config.theme === option.value ? ' active' : ''}`}
+                  aria-pressed={config.theme === option.value}
+                  onClick={() => setConfig({ theme: option.value })}
+                >
+                  <span className={`theme-preview ${option.value}`} aria-hidden="true"><i /><i /></span>
+                  <span>{option.label}</span>
+                  {config.theme === option.value && <span className="theme-check" aria-hidden="true"><Icon name="check" /></span>}
+                </button>
+              ))}
+            </div>
+
+            <div className="setting-row">
+              <div className="setting-copy">
+                <strong>Accent color</strong>
+                <small>Highlights, progress and focus states — pick any color</small>
+              </div>
+              <div className="accent-swatches" role="group" aria-label="Accent color">
+                {ACCENTS.map((accent) => (
+                  <button
+                    key={accent.value}
+                    className={`accent-swatch${config.accent.toLowerCase() === accent.value ? ' active' : ''}`}
+                    style={{ '--sw': accent.value } as CSSProperties}
+                    aria-label={`${accent.name} accent`}
+                    aria-pressed={config.accent.toLowerCase() === accent.value}
+                    title={accent.name}
+                    onClick={() => setConfig({ accent: accent.value })}
+                  >
+                    {config.accent.toLowerCase() === accent.value && <Icon name="check" />}
+                  </button>
+                ))}
+                <input
+                  type="color"
+                  className="accent-custom"
+                  value={/^#[0-9a-f]{6}$/i.test(config.accent) ? config.accent : '#e02020'}
+                  aria-label="Custom accent color"
+                  title="Custom color"
+                  onChange={(event) => setConfig({ accent: event.target.value })}
+                />
               </div>
             </div>
 

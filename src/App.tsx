@@ -39,6 +39,7 @@ function onGlobalKey(event: KeyboardEvent) {
   else if (key === '4') store.setView('settings');
   else if (key === 'n') { event.preventDefault(); store.openEditor(); }
   else if (key === '/') { event.preventDefault(); store.setView('missions'); }
+  else if (key === 't') store.setConfig({ theme: document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark' });
   else if (key === 'u') store.undo();
 }
 
@@ -53,13 +54,22 @@ if (typeof window !== 'undefined') {
 export default function App() {
   const effectiveTheme = useEffectiveTheme();
   const reduceMotion = useTracker((s) => s.state.config.reduceMotion);
+  const accent = useTracker((s) => s.state.config.accent);
   const [, setMinuteTick] = useState(0);
 
   useEffect(() => {
     document.documentElement.dataset.theme = effectiveTheme;
     const meta = document.querySelector('meta[name="theme-color"]:not([media])');
-    if (meta) meta.setAttribute('content', '#000000');
+    if (meta) meta.setAttribute('content', effectiveTheme === 'dark' ? '#000000' : '#f5f5f7');
   }, [effectiveTheme]);
+
+  useEffect(() => {
+    const value = /^#[0-9a-f]{6}$/i.test(accent) ? accent : '#e02020';
+    document.documentElement.style.setProperty('--accent', value);
+    // Pair the accent with a lighter tint of itself so gradient text/shimmers
+    // stay visible for every custom colour.
+    document.documentElement.style.setProperty('--accent-2', `color-mix(in srgb, ${value} 52%, white)`);
+  }, [accent]);
 
   useEffect(() => {
     document.documentElement.dataset.reduceMotion = String(reduceMotion);

@@ -90,6 +90,8 @@ export function seedState(): TrackerState {
       subtitle: 'InnerForge Missions',
       startDate: '2026-12-16',
       endDate: '2026-12-31',
+      theme: 'system',
+      accent: '#e02020',
       reduceMotion: false,
     },
     tasks: definitions.map((item, index) => ({ ...item, order: index })),

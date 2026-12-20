@@ -39,8 +39,8 @@ const configSchema = z.object({
   subtitle: z.string().default('InnerForge Missions'),
   startDate: isoDate.default('2026-12-16'),
   endDate: isoDate.default('2026-12-31'),
-  // Legacy payloads carried theme/accent; zod strips unknown keys so old
-  // backups keep importing cleanly into the forced red-black config.
+  theme: z.enum(['system', 'light', 'dark']).default('system'),
+  accent: hex.default('#e02020'),
   reduceMotion: z.boolean().default(false),
 });
 
