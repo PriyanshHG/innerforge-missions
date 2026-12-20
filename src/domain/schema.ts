@@ -35,7 +35,7 @@ const taskSchema = z.object({
 });
 
 const configSchema = z.object({
-  title: z.string().default('FORGE {n}'),
+  title: z.string().default('PriyanshHG {n}'),
   subtitle: z.string().default('InnerForge Missions'),
   startDate: isoDate.default('2026-12-16'),
   endDate: isoDate.default('2026-12-31'),

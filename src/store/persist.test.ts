@@ -30,6 +30,6 @@ describe('persistence', () => {
 
   it('falls back to a seed when storage is corrupt', () => {
     values.set('innerforge-missions/v3', '{not json');
-    expect(loadState().config.title).toBe('FORGE {n}');
+    expect(loadState().config.title).toBe('PriyanshHG {n}');
   });
 });

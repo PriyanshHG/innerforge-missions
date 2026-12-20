@@ -86,7 +86,7 @@ export function seedState(): TrackerState {
   return {
     version: 3,
     config: {
-      title: 'FORGE {n}',
+      title: 'PriyanshHG {n}',
       subtitle: 'InnerForge Missions',
       startDate: '2026-12-16',
       endDate: '2026-12-31',
