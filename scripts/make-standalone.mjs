@@ -48,8 +48,8 @@ try {
   const mark = readFileSync(join(root, 'public', 'icon-192.png'));
   const dataUri = `data:image/png;base64,${mark.toString('base64')}`;
   output = output
-    .replace(/src="\/icon-192\.png"/g, () => `src="${dataUri}"`)
-    .replace(/src:"\/icon-192\.png"/g, () => `src:"${dataUri}"`);
+    .replace(/src="\.?\/icon-192\.png"/g, () => `src="${dataUri}"`)
+    .replace(/src:"\.?\/icon-192\.png"/g, () => `src:"${dataUri}"`);
 } catch {
   // The brand mark is optional.
 }
